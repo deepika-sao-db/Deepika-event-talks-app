@@ -1,0 +1,14 @@
+# Common exclusions
+.DS_Store
+Thumbs.db
+*.log
+
+# Project specific
+.gemini/
+MEMORY.md
+
+# Web/Node (if used later)
+node_modules/
+dist/
+.env
+.npm

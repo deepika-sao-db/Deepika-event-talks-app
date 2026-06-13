@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTalks 2026 - Event Schedule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .search-container {
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 1rem;
+            z-index: 10;
+        }
+
+        #categorySearch {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        #categorySearch:focus {
+            border-color: var(--primary);
+        }
+
+        .schedule {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .time-slot {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .talk-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .speakers {
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .description {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-tag {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Special Items */
+        .break {
+            text-align: center;
+            padding: 0.75rem;
+            background: #f1f5f9;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .lunch {
+            background: #fef3c7;
+            border-color: #fde68a;
+            color: #92400e;
+        }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>TechTalks 2026</h1>
+        <p class="subtitle">June 13, 2026 • Innovation Center • Single Track</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="categorySearch" placeholder="Filter by category (e.g. Frontend, AI, Security)...">
+    </div>
+
+    <div id="schedule" class="schedule">
+        <!-- Rendered by JS -->
+    </div>
+</div>
+
+<script>
+    const talksData = [
+        {
+            title: "The Future of WebAssembly in Enterprise",
+            speakers: ["Dr. Sarah Chen"],
+            categories: ["Wasm", "Performance", "Frontend"],
+            description: "Explore how WebAssembly is moving beyond the browser to power high-performance server-side applications and edge computing."
+        },
+        {
+            title: "Architecting Resilient Distributed Systems",
+            speakers: ["Marcus Thorne", "Elena Rodriguez"],
+            categories: ["Architecture", "Backend", "Cloud"],
+            description: "A deep dive into patterns for building systems that survive partial failures, including circuit breakers, retries, and bulkhead isolation."
+        },
+        {
+            title: "Securing the Modern Software Supply Chain",
+            speakers: ["Alex Rivera"],
+            categories: ["Security", "DevOps"],
+            description: "Recent attacks highlight the fragility of our dependencies. Learn actionable strategies to audit and secure your build pipelines."
+        },
+        {
+            title: "Pragmatic Machine Learning for Engineers",
+            speakers: ["Jordan Lee"],
+            categories: ["AI", "Data Science"],
+            description: "Forget the hype. We'll look at how to integrate ML models into production apps today using standard tooling and accessible APIs."
+        },
+        {
+            title: "UI Design Systems: From Zero to Scale",
+            speakers: ["Maya Gupta", "Sam Wilson"],
+            categories: ["UI/UX", "Frontend"],
+            description: "How to build and maintain a living design system that bridges the gap between design vision and production code across teams."
+        },
+        {
+            title: "The Rust Revolution in Systems Programming",
+            speakers: ["Karl Andersson"],
+            categories: ["Rust", "Systems"],
+            description: "Why memory safety matters and how Rust is displacing C++ in critical infrastructure, browsers, and operating system kernels."
+        }
+    ];
+
+    function formatTime(minutes) {
+        const h = Math.floor(minutes / 60);
+        const m = minutes % 60;
+        const period = h >= 12 ? 'PM' : 'AM';
+        const displayH = h % 12 === 0 ? 12 : h % 12;
+        const displayM = m.toString().padStart(2, '0');
+        return `${displayH}:${displayM} ${period}`;
+    }
+
+    function renderSchedule() {
+        const scheduleContainer = document.getElementById('schedule');
+        const searchTerm = document.getElementById('categorySearch').value.toLowerCase();
+        scheduleContainer.innerHTML = '';
+
+        let currentMinutes = 10 * 60; // Start at 10:00 AM (600 minutes)
+        const talkDuration = 60;
+        const transition = 10;
+        const lunchDuration = 60;
+
+        talksData.forEach((talk, index) => {
+            const matchesSearch = talk.categories.some(cat => cat.toLowerCase().includes(searchTerm)) || searchTerm === '';
+
+            if (matchesSearch) {
+                // Time calculation
+                const startTime = formatTime(currentMinutes);
+                const endTime = formatTime(currentMinutes + talkDuration);
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="time-slot">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        ${startTime} – ${endTime}
+                    </div>
+                    <h2 class="talk-title">${talk.title}</h2>
+                    <p class="speakers">By ${talk.speakers.join(' & ')}</p>
+                    <p class="description">${talk.description}</p>
+                    <div class="categories">
+                        ${talk.categories.map(cat => `<span class="category-tag">${cat}</span>`).join('')}
+                    </div>
+                `;
+                scheduleContainer.appendChild(card);
+            }
+
+            // Update time for next item
+            currentMinutes += talkDuration;
+
+            // Add Break or Lunch
+            if (index === 2) {
+                // Lunch after 3 talks
+                const lunchStart = formatTime(currentMinutes);
+                currentMinutes += lunchDuration;
+                const lunchEnd = formatTime(currentMinutes);
+                
+                const lunchEl = document.createElement('div');
+                lunchEl.className = 'break lunch';
+                lunchEl.textContent = `🍴 Lunch Break: ${lunchStart} – ${lunchEnd}`;
+                scheduleContainer.appendChild(lunchEl);
+            } else if (index < talksData.length - 1) {
+                // Transition between other talks
+                const transitionStart = formatTime(currentMinutes);
+                currentMinutes += transition;
+                const transitionEnd = formatTime(currentMinutes);
+
+                const breakEl = document.createElement('div');
+                breakEl.className = 'break';
+                breakEl.textContent = `☕ Transition: ${transitionStart} – ${transitionEnd}`;
+                scheduleContainer.appendChild(breakEl);
+            }
+        });
+    }
+
+    document.getElementById('categorySearch').addEventListener('input', renderSchedule);
+
+    // Initial render
+    renderSchedule();
+</script>
+
+</body>
+</html>
